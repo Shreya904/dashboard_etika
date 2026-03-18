@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.etika-bikes-cms.db
+.etika-bikes-cms.db-*
+.DS_Store
+docs/
+.next
