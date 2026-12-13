@@ -1,3 +1,5 @@
+import path from "node:path";
+
 import { mongooseAdapter } from "@payloadcms/db-mongodb";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
@@ -7,6 +9,12 @@ import { BlogPosts } from "./collections/BlogPosts";
 import { ContactSubmissions } from "./collections/ContactSubmissions";
 import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
+import {
+  bookingAdminComponents,
+  bookingCollections,
+  bookingEndpoints,
+  BookingSettings,
+} from "./booking";
 import {
   bicyclesEndpoint,
   contactSubmissionsEndpoint,
@@ -50,15 +58,23 @@ export default buildConfig({
   editor: lexicalEditor({}),
   admin: {
     user: Users.slug,
+    importMap: {
+      baseDir: path.resolve(process.cwd(), "src"),
+    },
+    components: {
+      beforeDashboard: [bookingAdminComponents.overview],
+    },
   },
   db: mongooseAdapter({
     url: process.env.MONGODB_URI || "",
   }),
-  collections: [Users, Media, Bicycles, ContactSubmissions, BlogPosts],
+  collections: [Users, Media, Bicycles, ContactSubmissions, BlogPosts, ...bookingCollections],
+  globals: [BookingSettings],
   endpoints: [
     bicyclesEndpoint,
     contactSubmissionsEndpoint,
     mediaFileEndpoint,
     mediaFileByFilenameEndpoint,
+    ...bookingEndpoints,
   ],
 });

@@ -14,7 +14,10 @@ export default function HomePage() {
       <div style={{ maxWidth: 640 }}>
         <h1 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Etika Bikes CMS</h1>
         <p style={{ marginBottom: '1rem' }}>
-          Open the Payload admin interface to manage bicycles, contact submissions, and blog posts.
+          Explore tours and request a booking, or open Payload to manage the CMS.
+        </p>
+        <p style={{ marginBottom: '1rem' }}>
+          <Link href="/booking">Book a tour</Link>
         </p>
         <Link href="/admin">Go to admin</Link>
       </div>

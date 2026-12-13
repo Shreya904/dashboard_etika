@@ -131,6 +131,22 @@ See [docs/api-endpoints.md](docs/api-endpoints.md) for full details and request/
 
 ---
 
+## Tour Booking
+
+The booking workflow is integrated into the existing Payload instance and MongoDB connection. It adds booking collections and a `Booking settings` global under the existing admin; it does not replace or reuse the Bicycles collection as tour content.
+
+- Set up real tours under **Bookings → Tours (booking)**. Add the tour identifier, title, adult price, and any real minor price, duration, participant limits, and solo supplement. No sample tours or prices are created automatically.
+- The public form is at `/booking`. It lists enabled tours from the CMS, supports English, Spanish, and Catalan, and shows the estimated amount before checkout. A tour may be preselected with `/booking?tourId=<tour-id>&locale=en`.
+- The requested date/time is a preference only. The owner reviews paid requests in Payload and confirms the agreed schedule using the booking action panel. No automatic availability or schedule conflict checks are applied.
+- Demo payments and email previews are the defaults. Demo checkout can simulate success, failure, and cancellation without collecting card details or sending email. Customers can view a booking through its private status link.
+- Set `BOOKING_PAYMENT_MODE=stripe_test` with test Stripe credentials before testing real checkout. Configure the Stripe webhook at `/api/booking/webhooks/stripe`. Live mode requires live Stripe credentials and Resend email mode.
+- Configure owner notifications under **Booking settings**. Demo email messages are visible in **Bookings → Booking emails (outbox)**.
+- `etika-payload-booking` is only a temporary reference folder; the integrated module lives in `src/booking`.
+
+Booking environment variables are documented in `.env.example`. Real Stripe and Resend credentials are required only when their respective production modes are selected. Do not expose these values to client-side variables.
+
+---
+
 ## Notes
 
 - All collections auto-include `id`, `createdAt`, `updatedAt`.

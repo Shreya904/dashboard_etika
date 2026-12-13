@@ -21,6 +21,10 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { StatusCell as StatusCell_47d82e639e194bf263b930a6deedf8b8 } from '../../../src/booking/admin/StatusCell'
+import { BookingActions as BookingActions_dc668a798b0b328fab8493c3e184fc89 } from '../../../src/booking/admin/BookingActions'
+import { EmailPreview as EmailPreview_4632f4de0c611aeb5ad9d895076ff395 } from '../../../src/booking/admin/EmailPreview'
+import { BookingOverview as BookingOverview_772f87809a7e8a4f32eaa45088b62cfc } from '../../../src/booking/admin/BookingOverview'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 export const importMap = {
@@ -47,5 +51,9 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UnderlineFeatureClient": UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BoldFeatureClient": BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/booking/admin/StatusCell#StatusCell": StatusCell_47d82e639e194bf263b930a6deedf8b8,
+  "/booking/admin/BookingActions#BookingActions": BookingActions_dc668a798b0b328fab8493c3e184fc89,
+  "/booking/admin/EmailPreview#EmailPreview": EmailPreview_4632f4de0c611aeb5ad9d895076ff395,
+  "/booking/admin/BookingOverview#BookingOverview": BookingOverview_772f87809a7e8a4f32eaa45088b62cfc,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
