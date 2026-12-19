@@ -9,6 +9,8 @@ import { projectDocumentToLocale } from "../utils/localeProjection";
 import { readMediaBuffer } from "../utils/mediaGridFs";
 import { checkRateLimit } from "../utils/rateLimit";
 
+export { bookingSubmissionsEndpoint } from "./bookingSubmissions";
+
 const normalizeLocale = (value: string | null): Locale => {
   if (value && SUPPORTED_LOCALES.includes(value as Locale)) {
     return value as Locale;

@@ -13,6 +13,7 @@ import { Tours } from "./collections/Tours";
 import { Users } from "./collections/Users";
 import {
   bicyclesEndpoint,
+  bookingSubmissionsEndpoint,
   contactSubmissionsEndpoint,
   mediaFileByFilenameEndpoint,
   mediaFileEndpoint,
@@ -72,6 +73,7 @@ export default buildConfig({
   ],
   endpoints: [
     bicyclesEndpoint,
+    bookingSubmissionsEndpoint,
     contactSubmissionsEndpoint,
     mediaFileEndpoint,
     mediaFileByFilenameEndpoint,

@@ -12,7 +12,7 @@ export const Bookings: CollectionConfig = {
   timestamps: true,
   access: {
     read: isAdmin,
-    create: () => true,
+    create: () => false,
     update: isAdmin,
     delete: isAdmin,
   },

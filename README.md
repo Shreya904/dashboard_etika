@@ -81,10 +81,12 @@ See [docs/api-endpoints.md](docs/api-endpoints.md) for full details and request/
 
 ### Bookings
 
-- `POST /api/bookings` — Publicly create a booking record with a required `bookingData` JSON object
+- `POST /api/booking-submissions` — Create a booking record from a trusted frontend server
 - `GET /api/bookings` — Admin only
 
 Existing tour records remain in their current `bookableTours` database collection and appear in the admin as **Tours**.
+
+Set `BOOKING_SUBMISSION_SECRET` to the same long, random value in the CMS and frontend server environments. The frontend server sends it as a Bearer token when forwarding a successful booking to `/api/booking-submissions`; never send it to the browser. Direct creation through the standard `/api/bookings` endpoint and the CMS is disabled.
 
 ---
 
