@@ -8,8 +8,7 @@
     "build": "next build",
     "start": "next start",
     "generate:types": "payload generate:types",
-    "generate:importmap": "payload generate:importmap",
-    "test:booking": "vitest run --config vitest.booking.config.ts"
+    "generate:importmap": "payload generate:importmap"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.31.0",
@@ -18,8 +17,7 @@
     "@payloadcms/richtext-lexical": "3.79.0",
     "@payloadcms/ui": "3.79.0",
     "next": "16.2.0-canary.95",
-    "payload": "3.79.0",
-    "stripe": "^23.3.0"
+    "payload": "3.79.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
@@ -27,7 +25,6 @@
     "@types/react-dom": "^19.0.4",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "typescript": "^5.8.2",
-    "vitest": "^2.1.9"
+    "typescript": "^5.8.2"
   }
 }

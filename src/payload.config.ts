@@ -8,13 +8,9 @@ import { Bicycles } from "./collections/Bicycles";
 import { BlogPosts } from "./collections/BlogPosts";
 import { ContactSubmissions } from "./collections/ContactSubmissions";
 import { Media } from "./collections/Media";
+import { Bookings } from "./collections/Bookings";
+import { Tours } from "./collections/Tours";
 import { Users } from "./collections/Users";
-import {
-  bookingAdminComponents,
-  bookingCollections,
-  bookingEndpoints,
-  BookingSettings,
-} from "./booking";
 import {
   bicyclesEndpoint,
   contactSubmissionsEndpoint,
@@ -61,20 +57,23 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(process.cwd(), "src"),
     },
-    components: {
-      beforeDashboard: [bookingAdminComponents.overview],
-    },
   },
   db: mongooseAdapter({
     url: process.env.MONGODB_URI || "",
   }),
-  collections: [Users, Media, Bicycles, ContactSubmissions, BlogPosts, ...bookingCollections],
-  globals: [BookingSettings],
+  collections: [
+    Users,
+    Media,
+    Bicycles,
+    ContactSubmissions,
+    BlogPosts,
+    Tours,
+    Bookings,
+  ],
   endpoints: [
     bicyclesEndpoint,
     contactSubmissionsEndpoint,
     mediaFileEndpoint,
     mediaFileByFilenameEndpoint,
-    ...bookingEndpoints,
   ],
 });

@@ -6,15 +6,17 @@
 
 - **Collections:**
   - Bicycles (fully localized, rich detail pages)
+  - Tours (localized tour catalogue)
+  - Bookings (website booking records)
   - Blog Posts (localized, SEO-ready)
   - Media (image/video uploads via GridFS)
   - Contact Submissions (secure, admin-only)
   - Users (admin/editor roles)
 - **Locales:** Spanish (`es`), English (`en`), Catalan (`ca`)
 - **Access Control:**
-  - Public: Read published/under-construction bicycles, published blog posts, all media, submit contact form
+  - Public: Read published/under-construction bicycles, published blog posts, all media, submit contact forms and create booking records
   - Editor: Manage bicycles, blog posts, media
-  - Admin: Full access, including users and contact submissions
+  - Admin: Full access, including users, contact submissions, and booking records
 - **Custom Endpoints:** Localized bicycle API, secure contact form endpoint
 - **Validation:** Conditional field requirements, per-locale slug uniqueness, SEO completeness, and more
 - **Revalidation:** Webhook triggers for publish/unpublish events
@@ -77,6 +79,13 @@ See [docs/api-endpoints.md](docs/api-endpoints.md) for full details and request/
 - `POST /api/contact-submissions` — Public form submission (rate-limited, honeypot)
 - `GET /api/contactSubmissions` — Admin only
 
+### Bookings
+
+- `POST /api/bookings` — Publicly create a booking record with a required `bookingData` JSON object
+- `GET /api/bookings` — Admin only
+
+Existing tour records remain in their current `bookableTours` database collection and appear in the admin as **Tours**.
+
 ---
 
 ## Collections & Field Requirements
@@ -128,22 +137,6 @@ See [docs/api-endpoints.md](docs/api-endpoints.md) for full details and request/
 ## Revalidation & Webhooks
 
 - Set `REVALIDATE_WEBHOOK_URL` and `REVALIDATE_WEBHOOK_SECRET` in `.env` to enable publish/unpublish webhooks for static site revalidation.
-
----
-
-## Tour Booking
-
-The booking workflow is integrated into the existing Payload instance and MongoDB connection. It adds booking collections and a `Booking settings` global under the existing admin; it does not replace or reuse the Bicycles collection as tour content.
-
-- Set up real tours under **Bookings → Tours (booking)**. Add the tour identifier, title, adult price, and any real minor price, duration, participant limits, and solo supplement. No sample tours or prices are created automatically.
-- The public form is at `/booking`. It lists enabled tours from the CMS, supports English, Spanish, and Catalan, and shows the estimated amount before checkout. A tour may be preselected with `/booking?tourId=<tour-id>&locale=en`.
-- The requested date/time is a preference only. The owner reviews paid requests in Payload and confirms the agreed schedule using the booking action panel. No automatic availability or schedule conflict checks are applied.
-- Demo payments and email previews are the defaults. Demo checkout can simulate success, failure, and cancellation without collecting card details or sending email. Customers can view a booking through its private status link.
-- Set `BOOKING_PAYMENT_MODE=stripe_test` with test Stripe credentials before testing real checkout. Configure the Stripe webhook at `/api/booking/webhooks/stripe`. Live mode requires live Stripe credentials and Resend email mode.
-- Configure owner notifications under **Booking settings**. Demo email messages are visible in **Bookings → Booking emails (outbox)**.
-- `etika-payload-booking` is only a temporary reference folder; the integrated module lives in `src/booking`.
-
-Booking environment variables are documented in `.env.example`. Real Stripe and Resend credentials are required only when their respective production modes are selected. Do not expose these values to client-side variables.
 
 ---
 

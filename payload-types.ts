@@ -72,11 +72,8 @@ export interface Config {
     bicycles: Bicycle;
     contactSubmissions: ContactSubmission;
     blogPosts: BlogPost;
-    bookings: Booking;
     bookableTours: BookableTour;
-    paymentRecords: PaymentRecord;
-    bookingNotifications: BookingNotification;
-    bookingPaymentEvents: BookingPaymentEvent;
+    bookings: Booking;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -89,11 +86,8 @@ export interface Config {
     bicycles: BicyclesSelect<false> | BicyclesSelect<true>;
     contactSubmissions: ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     blogPosts: BlogPostsSelect<false> | BlogPostsSelect<true>;
-    bookings: BookingsSelect<false> | BookingsSelect<true>;
     bookableTours: BookableToursSelect<false> | BookableToursSelect<true>;
-    paymentRecords: PaymentRecordsSelect<false> | PaymentRecordsSelect<true>;
-    bookingNotifications: BookingNotificationsSelect<false> | BookingNotificationsSelect<true>;
-    bookingPaymentEvents: BookingPaymentEventsSelect<false> | BookingPaymentEventsSelect<true>;
+    bookings: BookingsSelect<false> | BookingsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -103,12 +97,8 @@ export interface Config {
     defaultIDType: string;
   };
   fallbackLocale: null;
-  globals: {
-    bookingSettings: BookingSetting;
-  };
-  globalsSelect: {
-    bookingSettings: BookingSettingsSelect<false> | BookingSettingsSelect<true>;
-  };
+  globals: {};
+  globalsSelect: {};
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -470,82 +460,7 @@ export interface BlogPost {
   createdAt: string;
 }
 /**
- * Paid requests wait under “Paid – awaiting review”. Requested date and time are preferences; confirm the final schedule after agreeing it with the customer.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookings".
- */
-export interface Booking {
-  id: string;
-  reference: string;
-  bookingStatus:
-    | 'pending_payment'
-    | 'pending_review'
-    | 'contacted'
-    | 'negotiating'
-    | 'reschedule_requested'
-    | 'confirmed'
-    | 'completed'
-    | 'cancelled';
-  paymentStatus: 'unpaid' | 'paid' | 'payment_failed' | 'partially_refunded' | 'refunded';
-  customer: {
-    fullName: string;
-    email: string;
-    phone: string;
-    notes?: string | null;
-  };
-  tour?: (string | null) | BookableTour;
-  tourTitle?: string | null;
-  tourId?: string | null;
-  adults: number;
-  minors: number;
-  totalParticipants: number;
-  requestedDate: string;
-  requestedTime: string;
-  confirmedDate?: string | null;
-  confirmedStartTime?: string | null;
-  confirmedEndTime?: string | null;
-  pricing?: {
-    adultUnitPrice?: number | null;
-    minorUnitPrice?: number | null;
-    adultSubtotal?: number | null;
-    minorSubtotal?: number | null;
-    supplement?: number | null;
-    total?: number | null;
-    currency?: string | null;
-  };
-  payment?: (string | null) | PaymentRecord;
-  refundedAmount?: number | null;
-  paymentMode?: ('demo' | 'stripe_test' | 'stripe_live') | null;
-  /**
-   * Private. Never shown to the customer or sent by email.
-   */
-  internalNotes?: string | null;
-  cancellationReason?: string | null;
-  activity?:
-    | {
-        at?: string | null;
-        type?: string | null;
-        actor?: string | null;
-        message?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Language used for customer emails.
-   */
-  locale?: ('es' | 'en' | 'ca') | null;
-  acknowledgedNotice?: boolean | null;
-  idempotencyKey?: string | null;
-  /**
-   * Created for testing. Removed by the demo reset.
-   */
-  isDemo?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Tour catalogue and detail content in English, Spanish and Catalan, plus booking prices and limits.
+ * Tour catalogue and detail content in English, Spanish and Catalan.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "bookableTours".
@@ -553,33 +468,15 @@ export interface Booking {
 export interface BookableTour {
   id: string;
   /**
-   * The website's identifier for this tour, e.g. red-tour-2h. Do not change.
+   * The existing website identifier for this tour. Preserve it to avoid breaking links.
    */
   tourId: string;
-  /**
-   * Shown in the catalogue and admin.
-   */
   title: string;
   category?: ('city' | 'street-art' | 'culinary') | null;
-  /**
-   * Catalogue, homepage preview and previous/next navigation order.
-   */
   displayOrder?: number | null;
-  /**
-   * Website design variant, not an arbitrary CSS class.
-   */
   badgeStyle?: ('yellow' | 'red' | 'blue' | 'green' | 'street-art' | 'street-art-2' | 'street-art-3' | 'purple') | null;
-  /**
-   * Main catalogue/detail image. A selected upload takes precedence over imageUrl.
-   */
   image?: (string | null) | Media;
-  /**
-   * Existing image URL; no re-upload is required.
-   */
   imageUrl?: string | null;
-  /**
-   * Tour-specific catalogue and detail content. General page labels remain in website translations.
-   */
   content?: {
     en?: {
       /**
@@ -589,17 +486,8 @@ export interface BookableTour {
       title?: string | null;
       badge?: string | null;
       shortDescription?: string | null;
-      /**
-       * Display wording; durationMinutes remains the scheduling source.
-       */
       duration?: string | null;
-      /**
-       * Catalogue price wording only; adultPrice remains the source used to charge customers.
-       */
       price?: string | null;
-      /**
-       * Optional destination override for this tour.
-       */
       bookingUrl?: string | null;
       stops?:
         | {
@@ -639,17 +527,8 @@ export interface BookableTour {
       title?: string | null;
       badge?: string | null;
       shortDescription?: string | null;
-      /**
-       * Display wording; durationMinutes remains the scheduling source.
-       */
       duration?: string | null;
-      /**
-       * Catalogue price wording only; adultPrice remains the source used to charge customers.
-       */
       price?: string | null;
-      /**
-       * Optional destination override for this tour.
-       */
       bookingUrl?: string | null;
       stops?:
         | {
@@ -689,17 +568,8 @@ export interface BookableTour {
       title?: string | null;
       badge?: string | null;
       shortDescription?: string | null;
-      /**
-       * Display wording; durationMinutes remains the scheduling source.
-       */
       duration?: string | null;
-      /**
-       * Catalogue price wording only; adultPrice remains the source used to charge customers.
-       */
       price?: string | null;
-      /**
-       * Optional destination override for this tour.
-       */
       bookingUrl?: string | null;
       stops?:
         | {
@@ -732,22 +602,13 @@ export interface BookableTour {
       closingCta?: string | null;
     };
   };
-  /**
-   * Per adult.
-   */
   adultPrice: number;
   /**
-   * Per minor. Leave empty to charge minors the adult price.
+   * Per minor. Leave empty to use the adult price when displaying tour data.
    */
   minorPrice?: number | null;
-  /**
-   * Added once when the booking is for a single participant.
-   */
   soloSupplement?: number | null;
   currency: 'EUR';
-  /**
-   * Used to fill in the end time when a booking is confirmed.
-   */
   durationMinutes?: number | null;
   minParticipants?: number | null;
   /**
@@ -759,95 +620,25 @@ export interface BookableTour {
   createdAt: string;
 }
 /**
- * Read-only audit trail of payments and refunds.
+ * Booking records submitted by the website after a successful booking.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "paymentRecords".
+ * via the `definition` "bookings".
  */
-export interface PaymentRecord {
+export interface Booking {
   id: string;
-  booking: string | Booking;
-  provider: 'demo' | 'stripe';
-  mode: 'demo' | 'stripe_test' | 'stripe_live';
-  status: 'pending' | 'paid' | 'failed' | 'cancelled' | 'expired' | 'partially_refunded' | 'refunded';
-  checkoutSessionId?: string | null;
-  paymentIntentId?: string | null;
-  amount: number;
-  currency: string;
-  refundedAmount?: number | null;
-  paidAt?: string | null;
-  failedAt?: string | null;
-  refunds?:
+  /**
+   * Booking details provided by the website.
+   */
+  bookingData:
     | {
-        amount: number;
-        status: 'pending' | 'succeeded' | 'failed';
-        reference?: string | null;
-        reason?: string | null;
-        requestedAt?: string | null;
-        completedAt?: string | null;
-        requestedBy?: string | null;
-        failureReason?: string | null;
-        idempotencyKey?: string | null;
-        id?: string | null;
-      }[]
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
     | null;
-  events?:
-    | {
-        eventId?: string | null;
-        type?: string | null;
-        at?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Created for testing. Removed by the demo reset.
-   */
-  isDemo?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * In demo mode nothing is sent: each message is stored here so you can read exactly what the customer and you would receive.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookingNotifications".
- */
-export interface BookingNotification {
-  id: string;
-  to: string;
-  audience: 'customer' | 'owner';
-  status: 'preview' | 'queued' | 'sent' | 'failed' | 'skipped';
-  subject: string;
-  text?: string | null;
-  html?: string | null;
-  template?: string | null;
-  locale?: string | null;
-  mode?: string | null;
-  booking?: (string | null) | Booking;
-  providerMessageId?: string | null;
-  error?: string | null;
-  dedupeKey: string;
-  /**
-   * Created for testing. Removed by the demo reset.
-   */
-  isDemo?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookingPaymentEvents".
- */
-export interface BookingPaymentEvent {
-  id: string;
-  eventId: string;
-  type?: string | null;
-  provider?: string | null;
-  booking?: (string | null) | Booking;
-  /**
-   * Created for testing. Removed by the demo reset.
-   */
-  isDemo?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -896,24 +687,12 @@ export interface PayloadLockedDocument {
         value: string | BlogPost;
       } | null)
     | ({
-        relationTo: 'bookings';
-        value: string | Booking;
-      } | null)
-    | ({
         relationTo: 'bookableTours';
         value: string | BookableTour;
       } | null)
     | ({
-        relationTo: 'paymentRecords';
-        value: string | PaymentRecord;
-      } | null)
-    | ({
-        relationTo: 'bookingNotifications';
-        value: string | BookingNotification;
-      } | null)
-    | ({
-        relationTo: 'bookingPaymentEvents';
-        value: string | BookingPaymentEvent;
+        relationTo: 'bookings';
+        value: string | Booking;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1237,65 +1016,6 @@ export interface BlogPostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookings_select".
- */
-export interface BookingsSelect<T extends boolean = true> {
-  reference?: T;
-  bookingStatus?: T;
-  paymentStatus?: T;
-  customer?:
-    | T
-    | {
-        fullName?: T;
-        email?: T;
-        phone?: T;
-        notes?: T;
-      };
-  tour?: T;
-  tourTitle?: T;
-  tourId?: T;
-  adults?: T;
-  minors?: T;
-  totalParticipants?: T;
-  requestedDate?: T;
-  requestedTime?: T;
-  confirmedDate?: T;
-  confirmedStartTime?: T;
-  confirmedEndTime?: T;
-  pricing?:
-    | T
-    | {
-        adultUnitPrice?: T;
-        minorUnitPrice?: T;
-        adultSubtotal?: T;
-        minorSubtotal?: T;
-        supplement?: T;
-        total?: T;
-        currency?: T;
-      };
-  payment?: T;
-  refundedAmount?: T;
-  paymentMode?: T;
-  internalNotes?: T;
-  cancellationReason?: T;
-  activity?:
-    | T
-    | {
-        at?: T;
-        type?: T;
-        actor?: T;
-        message?: T;
-        id?: T;
-      };
-  locale?: T;
-  acknowledgedNotice?: T;
-  idempotencyKey?: T;
-  isDemo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "bookableTours_select".
  */
 export interface BookableToursSelect<T extends boolean = true> {
@@ -1443,78 +1163,10 @@ export interface BookableToursSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "paymentRecords_select".
+ * via the `definition` "bookings_select".
  */
-export interface PaymentRecordsSelect<T extends boolean = true> {
-  booking?: T;
-  provider?: T;
-  mode?: T;
-  status?: T;
-  checkoutSessionId?: T;
-  paymentIntentId?: T;
-  amount?: T;
-  currency?: T;
-  refundedAmount?: T;
-  paidAt?: T;
-  failedAt?: T;
-  refunds?:
-    | T
-    | {
-        amount?: T;
-        status?: T;
-        reference?: T;
-        reason?: T;
-        requestedAt?: T;
-        completedAt?: T;
-        requestedBy?: T;
-        failureReason?: T;
-        idempotencyKey?: T;
-        id?: T;
-      };
-  events?:
-    | T
-    | {
-        eventId?: T;
-        type?: T;
-        at?: T;
-        id?: T;
-      };
-  isDemo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookingNotifications_select".
- */
-export interface BookingNotificationsSelect<T extends boolean = true> {
-  to?: T;
-  audience?: T;
-  status?: T;
-  subject?: T;
-  text?: T;
-  html?: T;
-  template?: T;
-  locale?: T;
-  mode?: T;
-  booking?: T;
-  providerMessageId?: T;
-  error?: T;
-  dedupeKey?: T;
-  isDemo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookingPaymentEvents_select".
- */
-export interface BookingPaymentEventsSelect<T extends boolean = true> {
-  eventId?: T;
-  type?: T;
-  provider?: T;
-  booking?: T;
-  isDemo?: T;
+export interface BookingsSelect<T extends boolean = true> {
+  bookingData?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1557,53 +1209,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookingSettings".
- */
-export interface BookingSetting {
-  id: string;
-  /**
-   * Turn off to pause online booking on every tour.
-   */
-  bookingEnabled?: boolean | null;
-  /**
-   * Where new paid requests are announced. Falls back to BOOKING_NOTIFICATION_EMAIL.
-   */
-  ownerNotificationEmail?: string | null;
-  notifyCustomer?: boolean | null;
-  notifyOwner?: boolean | null;
-  /**
-   * Shown before payment and in the request confirmation email. Leave empty until you have decided your cancellation and refund terms.
-   */
-  policyText?: {
-    en?: string | null;
-    es?: string | null;
-    ca?: string | null;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "bookingSettings_select".
- */
-export interface BookingSettingsSelect<T extends boolean = true> {
-  bookingEnabled?: T;
-  ownerNotificationEmail?: T;
-  notifyCustomer?: T;
-  notifyOwner?: T;
-  policyText?:
-    | T
-    | {
-        en?: T;
-        es?: T;
-        ca?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
